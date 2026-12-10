@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-v="pro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InteractUp Lounge</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+[data-v=pro]{--bg:#faf5ff;--sf:#fff;--ink:#1e0b3a;--mut:#4c3a6e;--ln:#eadcff;--ac:#6d28d9;--ai:#fff;--soft:#ede9fe;--side:#170f2e}
+[data-v=mil]{--bg:#fdf2f8;--sf:#fff;--ink:#2a0a3d;--mut:#5a2a5a;--ln:#f9c6e0;--ac:#be185d;--ai:#fff;--soft:#fce7f3;--side:#2a0a3d}
+[data-v=gen]{--bg:#120a26;--sf:#1d1540;--ink:#fff;--mut:#d8c8fb;--ln:#3b2a66;--ac:#f9a8d4;--ai:#2a0a3d;--soft:#2c1f55;--side:#0a0618}
+*{box-sizing:border-box;margin:0}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;transition:background .3s}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.1;letter-spacing:-.02em;font-weight:800}
+button,a.btn{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #ffc93c;outline-offset:2px}
+aside{position:fixed;inset:0 auto 0 0;width:250px;background:var(--side);color:#e9defc;padding:18px 12px;display:flex;flex-direction:column;overflow-y:auto;z-index:30;transition:transform .25s}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.5rem;padding:6px 12px 16px;color:#fff}.logo b{color:#f9a8d4}
+aside nav{display:grid;gap:2px;flex:1}
+aside nav button{display:flex;gap:12px;align-items:center;background:none;border:0;text-align:left;padding:10px 12px;border-radius:12px;color:#e9defc;font-weight:500;min-height:44px}
+aside nav button:hover{background:rgba(255,255,255,.08)}
+aside nav button[aria-current=page]{background:#f9a8d4;color:#2a0a3d;font-weight:700}
+aside nav i{width:20px;text-align:center;font-style:normal}
+.sep{height:1px;background:#3b2a66;margin:8px 6px}
+.top{display:none}
+main{margin-left:250px;padding:24px 40px 40px;max-width:1150px;outline:0}
+@media(max-width:860px){aside{transform:translateX(-100%)}aside.open{transform:none}
+.top{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20;background:var(--side);color:#fff;padding:8px 16px}.top button{background:none;border:0;color:#fff;font-size:1.5rem;min-width:44px;min-height:44px}
+main{margin-left:0;padding:16px 18px 40px}}
+.vbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:26px;color:var(--mut);font-size:.9rem}
+.vbar button,.pill{border:2px solid var(--ln);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px}
+.vbar button[aria-pressed=true],.pill[aria-pressed=true]{background:var(--ac);color:var(--ai);border-color:var(--ac);font-weight:700}
+.btn{background:var(--ac);color:var(--ai);border:0;border-radius:999px;padding:12px 24px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:48px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ln)}
+.btn.sm{min-height:44px;padding:8px 20px;background:var(--soft);color:var(--ink)}
+.tagp{display:inline-block;background:var(--soft);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.9rem;margin-bottom:14px}
+h1.big{font-size:clamp(2.3rem,6.5vw,4.4rem);max-width:860px;margin-bottom:14px}
+h1.pg{font-size:clamp(2rem,5vw,3.3rem);margin-bottom:8px}
+h2{font-size:clamp(1.5rem,3.5vw,2.2rem);margin:36px 0 12px}
+.lead{color:var(--mut);max-width:640px;margin-bottom:22px;font-size:1.05rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.tick{overflow:hidden;background:var(--ac);color:var(--ai);margin:30px -40px;padding:12px 0;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.2rem;white-space:nowrap}
+.tick div{display:inline-block;animation:mq 40s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:860px){.tick{margin:26px -18px}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.stat,.box{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:20px}
+.stat b{font-family:"Bricolage Grotesque",sans-serif;font-size:2.1rem;display:block}.stat span,.mut{color:var(--mut);font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{border:0;border-radius:20px;padding:20px;text-align:left;color:#fff;background:var(--c);min-height:170px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}.card h3{font-size:1.2rem}.card p{font-size:.92rem;opacity:.95;margin-top:6px}.card small{font-weight:700;margin-top:12px;display:block}
+.box h3{font-size:1.15rem;margin-bottom:6px}.box p,.box li{color:var(--mut)}.box ul{padding-left:18px}
+.box+.box{margin-top:14px}
+.dark{background:var(--side);color:#fff;border-radius:24px;padding:28px}.dark .pill{color:#fff;border-color:rgba(255,255,255,.3)}.dark .pill[aria-pressed=true]{background:#f9a8d4;color:#2a0a3d;border-color:#f9a8d4}
+.dark h3{margin:16px 0 8px;font-size:1.05rem}
+.prompt{font-family:"Bricolage Grotesque",sans-serif;font-size:1.6rem;font-weight:800;margin:10px 0;min-height:3.2rem}
+.big-num{font-family:"Bricolage Grotesque",sans-serif;font-size:4rem;font-weight:800;line-height:1}
+.wave{display:flex;gap:4px;align-items:center;height:70px;margin:14px 0}.wave i{flex:1;height:8px;border-radius:4px;background:var(--ac)}
+.wave.on i{animation:w .5s ease-in-out infinite alternate}@keyframes w{to{height:64px}}
+.wave i:nth-child(3n){animation-delay:.15s}.wave i:nth-child(3n+1){animation-delay:.3s}
+.met{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}.met div{background:var(--soft);border-radius:14px;padding:12px}.met b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.8rem;display:block}
+label{display:grid;gap:4px;font-weight:500}
+input,select,textarea{font:inherit;padding:12px;border-radius:10px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);width:100%}
+.bar{height:12px;background:var(--ln);border-radius:9px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.tile{position:relative;overflow:hidden;aspect-ratio:4/3;border-radius:18px;color:#fff;font-weight:700;background:linear-gradient(135deg,var(--a),#1e0b3a)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tile span{position:absolute;left:0;right:0;bottom:0;padding:24px 14px 12px;background:linear-gradient(transparent,rgba(5,10,30,.85))}
+details{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px 18px;margin-bottom:10px}summary{font-weight:700;cursor:pointer}details p{color:var(--mut);margin-top:8px}
+dialog{border:0;border-radius:20px;padding:24px;max-width:480px;width:92%;background:var(--sf);color:var(--ink)}dialog::backdrop{background:rgba(10,5,30,.6)}
+footer{margin-top:60px;border-top:1px solid var(--ln);padding-top:20px;color:var(--mut);font-size:.9rem}footer a{margin-right:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><button id="menu" aria-label="Open menu">☰</button><b>InteractUp</b></div>
+<aside id="side"><div class="logo">Interact<b>Up</b></div><nav id="nav" aria-label="Main"></nav></aside>
+<main id="main" tabindex="-1">
+<div class="vbar" role="group" aria-label="Choose a voice"><span>Voice</span><span id="vs" style="display:flex;gap:8px;flex-wrap:wrap"></span></div>
+<div id="view"></div>
+<footer id="foot"></footer>
+</main>
+<dialog id="dlg"><div id="dc"></div><div class="row"><button class="btn alt" id="dx">Close</button></div></dialog>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const WA="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0",WM="https://wa.me/918383848516";
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const VK=["pro","mil","gen"],VN=["Professional","Millennial","Gen Z"];
+let vi=Math.max(0,VK.indexOf(store.get("voice")));
+const K={
+tag:["Free global public speaking & leadership community","Free, friendly and global","Your new favourite corner"],
+h1:["Build your confidence as a speaker.","You’ve got this. Let’s get started.","Main character energy starts here."],
+sub:["You don’t have to be great to start, but you have to start to be great. Practice speaking, join a circle and take on live projects, always free.","Stage fear is totally normal. Practice speaking, find your people and try real projects. It costs nothing.","No cap, it’s free. Practice speaking, find your circle and work on real projects."],
+c1:["Start 30-second challenge","Give it a go","Spill it in 30"],c2:["Find your circle","Find my circle","Find my squad"],
+open:["Learn more","Check it out","Spill the tea"],roof:["Everything under one roof","All the good stuff, in one place","The whole lore, one roof"],
+again:["Try again","Go again","One more time"],start:["Start 30s challenge","Let’s go","Spill it"],ok:["Saved.","You’re in!","Locked in."],
+join:["Join the community","Count me in","Join the squad"],
+faq:["Questions, answered","Things people ask","The FAQ lore"]};
+const PT={immersion:["Immersion","Learn by doing","Level up IRL"],speak:["The 30-second Speaker Booth","30 seconds. No pressure.","Spill it in 30"],gallery:["Live Experience Gallery","Moments we loved","Proof we showed up"],streak:["Certificate Streak System","Keep the streak alive","Streak Arena, let’s go"],circles:["Find your perfect circle","Find your people","Find your squad"],news:["Announcements & newsletters","What’s new","The latest tea"],core:["National Core Committee","Meet the team","Meet the crew"],startup:["Startup Launchpad","Build something","Launch era"],mind:["Mind Nutrients","Feed your brain","Brain gains"],impact:["Impact & Brand","Our impact","The receipts"]};
+const t=k=>K[k][vi],pt=id=>PT[id][vi];
+const NAV=[["home","Home Lounge","⌂"],["immersion","Immersion","◎"],["speak","Speak Booth","◉"],["gallery","Event Gallery","▦"],["streak","Streak Arena","✦"],["circles","Circle Matches","◔"],["news","Announcements","✉"],["core","National Core Committee","★"],["startup","Startup Launch","➚"],["mind","Mind Nutrients","❀"],["impact","Impact & Brand","▤"]];
+const CATS=["Soft Skills & Stage","Hard Skills & Careers","Execution & Startups","Wellness & Global"],COL=["#6d28d9","#be185d","#4c1d95","#a21caf"];
+const INIT=[
+["Core Student Community","Mock interviews, national speaking competitions and peer learning across every academic stream.",0,"speak"],
+["Fluency & Weekend Sessions","Weekly certified fluency batches, impromptu debates and interpersonal skill circles. 100% free.",0,"speak"],
+["InspireTalk (Leadership)","Speaker sessions where industry leaders, VPs and founders share candid execution playbooks.",0,"news"],
+["Theatre Group","Stage acting, storytelling and scriptwriting collectives that build vocal projection.",0,"gallery"],
+["InteractUp Professionals","Cross-industry networking meetups for job opportunities, referrals and transitions.",1,"circles"],
+["Mind Nutrients","Invite-only peer sessions on valuations, AI tools and practical business strategy.",1,"mind"],
+["LinkedIn Personal Branding","Profile optimization, organic reach growth, CV reviews and professional visibility.",1,"streak"],
+["Live Projects","Multi-city audits, market research and direct corporate collaborations.",2,"impact"],
+["Blueprint Syndicate","Builders design business models, prototype concepts and test ideas live.",2,"startup"],
+["Start-Up Group","Founder ecosystem with funding expos, venture pathways, pitch arenas and exposure.",2,"startup"],
+["Connect Circle","Warm peer circles where strangers become friends, beating stress and isolation.",3,"circles"],
+["InteractUp Social","Grassroots welfare drives across schools and communities.",3,"news"],
+["InteractUp International","Monthly international youth conferences uniting delegates across countries.",3,"immersion"]];
+const head=(id,sub)=>`<h1 class="pg">${pt(id)}</h1><p class="lead">${sub}</p>`;
+const li=a=>a.map(x=>`<li>${x}</li>`).join("");
+let timer=null,gcat=-1;
+const PG={
+home:()=>`<span class="tagp">${t("tag")}</span><h1 class="big">${t("h1")}</h1><p class="lead">${t("sub")}</p>
+<div class="row"><button class="btn" data-go="speak">${t("c1")}</button><button class="btn alt" data-go="circles">${t("c2")}</button><a class="btn alt" href="${WA}" target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="tick" aria-hidden="true"><div>${INIT.concat(INIT).map(x=>x[0]).join("  ✦  ")}  ✦</div></div>
+<div class="stats"><div class="stat"><b>6,000+</b><span>community members</span></div><div class="stat"><b>45+</b><span>campus chapters</span></div><div class="stat"><b>13+</b><span>initiatives</span></div><div class="stat"><b>100%</b><span>free to join</span></div></div>
+<div class="cols" style="margin-top:14px"><div class="box"><h3>For students</h3><p>Free clubs and debates across every discipline.</p></div><div class="box"><h3>For colleges</h3><p>Official campus chapters and competitions.</p><button class="btn sm" data-go="impact" style="margin-top:10px">${t("open")}</button></div><div class="box"><h3>Live projects</h3><p>Pan-India execution: audits, research and campus drives.</p></div></div>
+<h2>${t("roof")}</h2><div class="row" id="fl"></div><div class="grid" id="gr"></div>
+<h2>${t("faq")}</h2>
+<details><summary>How can I practice public speaking online for free?</summary><p>Start in the 30-second Speaker Booth, then join weekly Fluency Batches, debates, extempore battles and InteractUp International meets at zero cost.</p></details>
+<details><summary>Can students and professionals anywhere in the world join?</summary><p>Yes. Alongside 45+ campus chapters across India, InteractUp International hosts online monthly global meets and open speaking cohorts.</p></details>
+<details><summary>How does InteractUp help with stage fear?</summary><p>Peer-led Connect Circles and progressive live rounds (JAM, Debate, Mock Press, Storytelling, Theatre) with instant pace and filler-word feedback.</p></details>
+<details><summary>How can universities or companies partner with us?</summary><p>Universities can launch an official College Chapter. Companies can collaborate on national events, youth engagement, market research and Pan-India live audits.</p></details>
+<div class="row"><a class="btn" href="${WA}" target="_blank" rel="noopener">${t("join")}</a></div>`,
+immersion:()=>head("immersion","University Immersion Program, New Delhi Edition: institutional experiential learning for partner campuses and student delegates.")+`<div class="grid">${["Pedagogy","Market sprints","Mind games","Cultural immersion"].map((x,i)=>`<div class="card" style="--c:${COL[i]}"><div><h3>${x}</h3><p>A core part of the New Delhi Edition cohort.</p></div></div>`).join("")}</div><div class="row"><a class="btn" href="https://www.interactup.in/immersion.html" target="_blank" rel="noopener">Open the full programme page</a><button class="btn alt" data-act="collab">Bring it to my campus</button></div>`,
+speak:()=>head("speak","Ditch the speech jitters. Get a spontaneous topic, speak for 30 seconds and get an instant confidence diagnostic.")+`<div class="box"><div class="mut">Your impromptu topic</div><div class="prompt" id="pr">Press the button to get a topic.</div><div class="wave" id="wv" aria-hidden="true">${"<i></i>".repeat(28)}</div><div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap"><div class="big-num" id="tm">30s</div><button class="btn" id="st">${t("start")}</button></div><p class="mut" id="tr" style="margin-top:12px" aria-live="polite">Your live transcript appears here.</p></div><div class="box" id="sc" hidden></div>`,
+gallery:()=>head("gallery","Real-life glimpses of masterclasses, mock presses, debate battles and offline chapters.")+`<div class="row" id="gf"></div><div class="grid" id="gg"></div>`,
+streak:()=>head("streak","Win soft-skill competitions, fluency debates and showcases to climb the ladder and claim verified certificates.")+`<div class="cols"><div class="box"><h3>Pauses on loss</h3><p>Losing does not reset your rank. Your level is saved.</p></div><div class="box"><h3>Resume the journey</h3><p>Your next win picks up exactly where your streak paused.</p></div><div class="box"><h3>LinkedIn verification</h3><p>Every certificate carries a secure verification ID.</p></div></div>
+<h2>Streak simulator</h2><div class="box"><div class="mut">Sample ladder</div><h3 id="lv">Level: Newcomer</h3><div class="big-num" id="sn">0</div><div class="row"><button class="btn" id="w">Win match</button><button class="btn alt" id="l">Lose match</button><button class="btn alt" id="r">Reset</button></div><p class="mut" id="fd" aria-live="polite">Win or lose a match to see the locked progress system in action.</p></div>
+<h2>Viral LinkedIn portfolio builder</h2><div class="box"><label>Your accomplishment<select id="ac"><option>Completed a weekly Fluency Debate Session</option><option>Unlocked a verified Streak Rewards Certificate</option><option>Solved a corporate case study casing challenge</option><option>Shared a wellness milestone in Connect Circle</option><option>Pitched a co-created startup idea at Hub</option></select></label><label style="margin-top:10px">Describe your win in one sentence<input id="ws"></label><div class="row"><button class="btn" id="gp">Generate post</button><button class="btn alt" id="cp">Copy post</button></div><p id="po" class="mut" aria-live="polite">Your post appears here.</p></div>`,
+circles:()=>head("circles","Answer 3 quick questions to find which InteractUp initiatives suit your goals.")+`<div class="dark"><h3>1. Your profile</h3><div class="row" id="q1"></div><h3>2. Your top upskilling priority</h3><div class="row" id="q2"></div><h3>3. Weekly commitment</h3><div class="row" id="q3"></div><div id="res" style="margin-top:18px" aria-live="polite">Answer all three to see your match.</div></div>`,
+news:()=>head("news","Live community milestones, debate schedules and open workshop slots.")+`${[["Active slots","Fluency chapters: Monday and Wednesday slots open","Intensive impromptu speaking batches are capped at 4 people for better diagnostics.","Book a slot",WM],["Community update","Connect Circle: Bangalore chapter meetup","An offline mixer for students and professionals: referrals, CV diagnostics and real support.","Request an invite",WA],["Global achievement","InteractUp crosses 5,000 confident builders","Over 400 business casing outlines solved and 300+ students helped to conquer stage anxiety.","",""]].map(x=>`<div class="box"><span class="mut">${x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p>${x[3]?`<a class="btn sm" href="${x[4]}" target="_blank" rel="noopener" style="margin-top:10px">${x[3]}</a>`:""}</div>`).join("")}<h2>Active competitions &amp; showcases</h2><div class="box"><p>No live events listed right now. New speaking showcases and debate tournaments appear here first.</p></div>`,
+core:()=>head("core","Dedicated student and alumni leaders who steer InteractUp. Tenure rosters and profiles are being curated.")+`<h2>Benefits of being a member</h2><div class="grid">${[["Offer letter","Authenticated appointment letter certifying your tenure and role."],["Certificate of tenure","Awarded at the end of tenure with a verification code."],["Letter of recommendation","Signed by founders and board, based on your performance."],["Executive alum guild","Lifetime access to the alumni directory and mentors."],["Board share and endowment","Annual distributions after tenure, based on appreciation points and standing."],["Community fund","Yearly pool shared in the ratio of contribution."]].map((x,i)=>`<div class="card" style="--c:${COL[i%4]}"><div><h3>${x[0]}</h3><p>${x[1]}</p></div></div>`).join("")}</div>
+<div class="row"><button class="btn" data-act="vol">Volunteer for the committee</button><button class="btn alt" data-act="login">Team login</button></div>
+<h2>Team appreciation leaderboard</h2><div class="box"><p>Celebrating ownership, consistency and contribution. Sign in as a team member to see rankings and your appreciation points.</p></div>`,
+startup:()=>head("startup","Turn theories into real execution. Co-create early-stage products and track your launch checklist.")+`<div class="cols">${[["MVP testing","Launch a simple, working mockup of your idea to the community."],["Co-founder matching","Meet builders from engineering, medicine, law, design and business."],["Venture pitching","Share outlines and pitch files in safe weekend showcases."]].map(x=>`<div class="box"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("")}</div>
+<div class="row"><a class="btn" href="https://forms.gle/HYiU5XBBmQqhFTzx6" target="_blank" rel="noopener">Submit your pitch deck</a></div>
+<h2>Your launch checklist</h2><div class="box"><label>Your idea<input id="idea" placeholder="e.g. A study-buddy app for my hostel"></label><div class="bar"><i id="pb"></i></div><p class="mut" id="pt">0 of 5 steps done</p>${["Name the problem","Know who has it","Sketch a first version","Talk to 10 users","Find a mentor"].map(s=>`<label style="display:flex;gap:10px;align-items:center;margin-top:8px"><input type="checkbox" class="ck" style="width:20px;height:20px"> ${s}</label>`).join("")}</div>`,
+mind:()=>head("mind","Weekly peer-learning batches where members from every discipline take turns teaching practical modern frameworks.")+`<div class="box"><h3>How it works</h3><p>Groups of 6-7 builders pick a topic (AI workflows, policy and law, healthcare tech, strategy, valuation), study it alone, then teach it in 10 minutes.</p><ul style="margin-top:8px">${li(["Sharpens thinking under strict timers.","Speeds up learning by teaching what you learn.","Builds lasting, zero-jealousy networks."])}</ul></div><div class="row"><a class="btn" href="https://forms.gle/HPDf9FKAobU9k91t7" target="_blank" rel="noopener">Apply for an invite</a></div><p class="mut">Batches are invite-only to keep the quality of sharing high.</p>`,
+impact:()=>head("impact","Pan-India ecosystem across 6,000+ members and 45+ campuses: audited execution, leadership and industry collaboration.")+`<div class="stats">${[["6,000+","community members"],["45+","campus chapters"],["Live","field audits and campus drives"],["National","competitions and case leagues"],["Internships","and freelancing pathways"],["Monthly","international global meets"],["Startup Lab","pitching and idea testing"],["AI & Career","updates and readiness"]].map(x=>`<div class="stat"><b style="font-size:1.4rem">${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>
+<h2>Live projects beyond textbooks</h2><div class="row" id="pj"></div><div class="box" id="pd">Pick a track to preview it.</div>
+<h2>Bring InteractUp to your campus</h2><div class="grid">${[["Campus competitions","Soft skills and leadership for every discipline."],["R&D integration","Collaborate on student-support research."],["Campus live projects","Industry projects tailored to your campus."],["Campus internships","Curated pathways by specialization."],["International delegation","Selected students join global delegations."],["Immersion programs","Including the New Delhi Edition."],["More benefits","Disclosed to official partner colleges."]].map((x,i)=>`<div class="card" style="--c:${COL[i%4]};min-height:140px"><div><h3>${x[0]}</h3><p>${x[1]}</p></div></div>`).join("")}</div>
+<div class="row"><button class="btn" data-act="collab">Collaborate with InteractUp</button></div>`};
+const TRK={"Mystery Audit":"On-ground customer experience and branch service checks across Delhi NCR, Mumbai, Bengaluru, Pune, Kolkata and tier-2/3 hubs.","Fixed Asset Audit":"Physical asset verification, tagging and location reconciliation.","Stock Audit":"Warehouse and retail physical inventory verification.","Market & Youth Research":"Primary field surveys, retail checks and youth consumer insights.","Campus Activation":"45+ campus outreach, product launches and awareness drives.","Corporate Collaborations":"Custom collaborations, case leagues and managed competitions."};
+const I={
+home(){const f=()=>{$("#fl").innerHTML="";["All (13)",...CATS].forEach((c,i)=>{const b=document.createElement("button");b.className="pill";b.textContent=c;b.setAttribute("aria-pressed",gcat===i-1);b.onclick=()=>{gcat=i-1;f();g()};$("#fl").append(b)})};
+ const g=()=>{$("#gr").innerHTML=INIT.filter(x=>gcat<0||x[2]===gcat).map(x=>`<button class="card" data-go="${x[3]}" style="--c:${COL[x[2]]}"><div><h3>${x[0]}</h3><p>${x[1]}</p></div><small>${t("open")}</small></button>`).join("")};f();g()},
+speak(){const TOP=["If you could change one rule at your college, what would it be?","Is a degree still worth it?","Describe your dream first job","Should exams be open-book?","What does a good leader do first?","Social media: friend or foe?","One skill every student should learn","Convince us to try your favourite food"];
+ let topic="",txt="",rec=null;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const pick=()=>{topic=TOP[Math.floor(Math.random()*TOP.length)];$("#pr").textContent=topic};
+ const score=()=>{const w=txt.trim().split(/\s+/).filter(Boolean),n=w.length,wpm=n*2,fl=(txt.match(/\b(um|uh|like|basically|actually|literally|you know)\b/gi)||[]).length;
+  const tw=topic.toLowerCase().split(/\W+/).filter(x=>x.length>3),lw=txt.toLowerCase(),hit=tw.filter(x=>lw.includes(x)).length,rel=Math.min(100,Math.round(hit/Math.max(1,tw.length)*250));
+  const fs=n<8?0:Math.max(0,Math.min(100,Math.round(100-fl*7-Math.abs(wpm-130)*.25)));
+  $("#sc").hidden=false;$("#sc").innerHTML=`<h3>Your up-skilling diagnostic</h3><div class="met"><div><b>${fs}</b>Fluency score</div><div><b>${rel}%</b>Topic relevance</div><div><b>${wpm}</b>Pace (WPM)</div><div><b>${fl}</b>Filler words</div></div><p class="mut">${n?"Captured speech: "+txt:"We could not hear anything. Allow the microphone or type what you said below."}</p>${n?"":`<label>What you said<textarea id="ty" rows="3"></textarea></label><button class="btn sm" id="sy" style="margin-top:8px">Score it</button>`}<div class="row"><button class="btn" id="ag">${t("again")}</button><a class="btn alt" target="_blank" rel="noopener" href="${WA}">Share on WhatsApp</a></div>`;
+  $("#ag").onclick=()=>{$("#sc").hidden=true;$("#tm").textContent="30s";$("#tr").textContent="Your live transcript appears here.";pick()};
+  if(!n)$("#sy").onclick=()=>{txt=$("#ty").value;score()}};
+ const end=()=>{clearInterval(timer);$("#wv").classList.remove("on");try{rec&&rec.stop()}catch(e){}$("#tm").textContent="Done!";$("#st").disabled=false;score()};
+ $("#st").onclick=()=>{if(!topic)pick();txt="";let s=30;$("#st").disabled=true;$("#sc").hidden=true;$("#wv").classList.add("on");$("#tm").textContent=s+"s";$("#tr").textContent="Listening… start talking.";
+  if(SR){try{rec=new SR();rec.continuous=true;rec.interimResults=true;rec.lang="en-IN";rec.onresult=e=>{txt=[...e.results].map(r=>r[0].transcript).join(" ");$("#tr").textContent=txt};rec.start()}catch(e){rec=null}}
+  timer=setInterval(()=>{s--;$("#tm").textContent=s+"s";if(s<=0)end()},1000)}},
+gallery(){const C=["All archive","Leader talks","Debates & battles","Reels & clips","Workshops & meetups"],T=[["Founder fireside chat",1],["Inter-college debate",2],["Behind the scenes reel",3],["Public speaking workshop",4],["VP leadership talk",1],["Mock press battle",2],["Campus event highlights",3],["City chapter meetup",4]];let c=0;
+ const d=()=>{$("#gf").innerHTML="";C.forEach((x,i)=>{const b=document.createElement("button");b.className="pill";b.textContent=x;b.setAttribute("aria-pressed",c===i);b.onclick=()=>{c=i;d()};$("#gf").append(b)});
+ $("#gg").innerHTML=T.map((x,i)=>[x,i]).filter(a=>!c||a[0][1]===c).map(a=>`<div class="tile" style="--a:${COL[a[0][1]-1]}"><img src="images/gallery-${a[1]+1}.jpg" alt="${a[0][0]}" onerror="this.remove()"><span>${a[0][0]}</span></div>`).join("")};d()},
+streak(){const L=["Newcomer","Rising Voice","Confident Speaker","Stage Leader","Legend"];let n=0;
+ const u=m=>{$("#sn").textContent=n;$("#lv").textContent="Level: "+L[Math.min(4,Math.floor(n/3))];if(m)$("#fd").textContent=m};
+ $("#w").onclick=()=>{n++;u("Win! Streak resumes at "+n+".")};$("#l").onclick=()=>u("Streak paused at "+n+". Your level is saved.");$("#r").onclick=()=>{n=0;u("Simulator reset.")};
+ let post="";$("#gp").onclick=()=>{post=$("#ac").value+". "+($("#ws").value||"Grateful for the practice and the people.")+" #InteractUp #PublicSpeaking #Leadership";$("#po").textContent=post};
+ $("#cp").onclick=()=>{try{navigator.clipboard.writeText(post)}catch(e){}$("#po").textContent=post?post+"  ("+t("ok")+")":"Generate a post first."}},
+circles(){const Q1=["Undergraduate student","Postgraduate student","Early-stage founder","Working professional","Writer, actor or artist"],Q2={"Impromptu speaking & stage fear":["Fluency & Weekend Sessions","Core Student Community"],"Personal branding & LinkedIn":["LinkedIn Personal Branding","InteractUp Professionals"],"Wellness & true friends":["Connect Circle","InteractUp Social"],"Problem-solving & analytics":["Mind Nutrients","Blueprint Syndicate"],"Pitching & funding":["Start-Up Group","Blueprint Syndicate"]},Q3={"Weekly meetings":"Join the weekly sessions.","Bi-weekly workshops":"Pick the bi-weekly workshops and panels.","Weekend debates":"Drop into weekend debates and open DMs."};let a={};
+ const show=()=>{if(!(a.q1&&a.q2&&a.q3))return;$("#res").innerHTML="<b>Your curated match</b><ul>"+Q2[a.q2].map(x=>"<li>"+x+"</li>").join("")+"</ul><p style='margin:8px 0'>"+Q3[a.q3]+"</p><a class='btn' style='background:#f9a8d4;color:#2a0a3d' target='_blank' rel='noopener' href='"+WA+"'>Chat with peers on WhatsApp</a>"};
+ const mk=(id,k,o)=>(Array.isArray(o)?o:Object.keys(o)).forEach(x=>{const b=document.createElement("button");b.className="pill";b.textContent=x;b.setAttribute("aria-pressed","false");b.onclick=()=>{[...$(id).children].forEach(y=>y.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");a[k]=x;show()};$(id).append(b)});mk("#q1","q1",Q1);mk("#q2","q2",Q2);mk("#q3","q3",Q3)},
+startup(){const u=()=>{const c=$$(".ck:checked").length;$("#pb").style.width=c*20+"%";$("#pt").textContent=c+" of 5 steps done"+(c==5?". Ready to launch!":"")};$$(".ck").forEach(c=>c.onchange=u)},
+impact(){Object.keys(TRK).forEach(k=>{const b=document.createElement("button");b.className="pill";b.textContent=k;b.setAttribute("aria-pressed","false");b.onclick=()=>{$$("#pj button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");$("#pd").innerHTML="<h3>"+k+"</h3><p>"+TRK[k]+"</p>"};$("#pj").append(b)})}};
+const DL={
+collab:()=>`<h3>Collaborate with InteractUp</h3><p class="mut">Choose how your college or organization would like to partner.</p><div class="row" style="flex-direction:column">${["College collaboration / campus chapter","Pan-India live projects and field audits","Branded competition and youth awareness"].map(x=>`<a class="btn alt" target="_blank" rel="noopener" href="${WM}?text=${encodeURIComponent("Hi InteractUp, I would like to discuss: "+x)}">${x}</a>`).join("")}</div>`,
+vol:()=>`<h3>Volunteer for the NGO</h3><p class="mut">This opens WhatsApp (+91 83838 48516) with a message asking about open spaces and Round 1 of selection.</p><div class="row"><a class="btn" target="_blank" rel="noopener" href="${WM}?text=${encodeURIComponent("I want to volunteer for the NGO, please let me know if there is any space and also let me know Round 1 of selection process.")}">Yes, open WhatsApp</a></div>`,
+login:()=>`<h3>Team login</h3><p class="mut">Members sign in with their InteractUp email. This is a demo form: nothing is sent.</p><form id="lf" style="display:grid;gap:10px"><label>Email<input type="email" required></label><label>Password<input type="password" required></label><button class="btn">Sign in</button></form><p id="lm" class="mut" aria-live="polite"></p>`};
+const nav=$("#nav");NAV.forEach((n,i)=>{if(i===7)nav.insertAdjacentHTML("beforeend",'<div class="sep"></div>');const b=document.createElement("button");b.dataset.go=n[0];b.innerHTML=`<i aria-hidden="true">${n[2]}</i>${n[1]}`;nav.append(b)});
+function draw(){const id=PG[location.hash.slice(1)]?location.hash.slice(1):"home";clearInterval(timer);
+ document.documentElement.dataset.v=VK[vi];$("#vs").innerHTML="";VN.forEach((v,i)=>{const b=document.createElement("button");b.textContent=v;b.setAttribute("aria-pressed",i===vi);b.onclick=()=>{vi=i;store.set("voice",VK[i]);draw()};$("#vs").append(b)});
+ $("#view").innerHTML=PG[id]();I[id]&&I[id]();
+ $$("#nav button").forEach(b=>b.dataset.go===id?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+ $("#foot").innerHTML=`<a href="https://www.linkedin.com/company/interactup/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/interactup/" target="_blank" rel="noopener">Instagram</a><a href="${WM}" target="_blank" rel="noopener">Chat on WhatsApp</a><p style="margin-top:10px">Concept redesign of interactup.in for the InteractUp Nexus National Hackathon. © 2026 InteractUp Community.</p>`;
+ $("#side").classList.remove("open")}
+function route(){draw();scrollTo(0,0)}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){location.hash=g.dataset.go;return}const a=e.target.closest("[data-act]");if(a){$("#dc").innerHTML=DL[a.dataset.act]();const f=$("#lf");if(f)f.onsubmit=ev=>{ev.preventDefault();$("#lm").textContent="Demo only: member sign-in is not connected."};$("#dlg").showModal()}});
+$("#dx").onclick=()=>$("#dlg").close();
+addEventListener("hashchange",route);route();
+$("#menu").onclick=()=>$("#side").classList.toggle("open");
+</script>
+</body>
+</html>
