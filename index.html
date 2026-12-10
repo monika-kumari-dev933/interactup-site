@@ -166,7 +166,7 @@ speak(){const TOP=["If you could change one rule at your college, what would it 
   timer=setInterval(()=>{s--;$("#tm").textContent=s+"s";if(s<=0)end()},1000)}},
 gallery(){const C=["All archive","Leader talks","Debates & battles","Reels & clips","Workshops & meetups"],T=[["Founder fireside chat",1],["Inter-college debate",2],["Behind the scenes reel",3],["Public speaking workshop",4],["VP leadership talk",1],["Mock press battle",2],["Campus event highlights",3],["City chapter meetup",4]];let c=0;
  const d=()=>{$("#gf").innerHTML="";C.forEach((x,i)=>{const b=document.createElement("button");b.className="pill";b.textContent=x;b.setAttribute("aria-pressed",c===i);b.onclick=()=>{c=i;d()};$("#gf").append(b)});
- $("#gg").innerHTML=T.map((x,i)=>[x,i]).filter(a=>!c||a[0][1]===c).map(a=>`<div class="tile" style="--a:${COL[a[0][1]-1]}"><img src="images/gallery-${a[1]+1}.jpg" alt="${a[0][0]}" onerror="this.remove()"><span>${a[0][0]}</span></div>`).join("")};d()},
+ $("#gg").innerHTML=T.map((x,i)=>[x,i]).filter(a=>!c||a[0][1]===c).map(a=>`<div class="tile" style="--a:${COL[a[0][1]-1]}"><img src="gallery-${a[1]+1}.jpg" alt="${a[0][0]}" onerror="this.remove()"><span>${a[0][0]}</span></div>`).join("")};d()},
 streak(){const L=["Newcomer","Rising Voice","Confident Speaker","Stage Leader","Legend"];let n=0;
  const u=m=>{$("#sn").textContent=n;$("#lv").textContent="Level: "+L[Math.min(4,Math.floor(n/3))];if(m)$("#fd").textContent=m};
  $("#w").onclick=()=>{n++;u("Win! Streak resumes at "+n+".")};$("#l").onclick=()=>u("Streak paused at "+n+". Your level is saved.");$("#r").onclick=()=>{n=0;u("Simulator reset.")};
